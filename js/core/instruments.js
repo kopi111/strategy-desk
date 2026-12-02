@@ -9,7 +9,8 @@
     // Spreads for V30 (1s), V90 (1s), the 1s markets below V75, all Jump indices and Step 300/400/500 are not published
     // figures. They use the nearest listed market's spread as a share of price, so check them on your own account in
     // Settings → Instruments. V15, V30, V90, V150 (1s) and V250 (1s) were removed on 2026-11-30: Deriv's public feed
-    // answers "Invalid symbol" for them, so their charts could never load.
+    // answers "Invalid symbol" for them, so their charts could never load. Boom & Crash (other than 1000), Range Break,
+    // Bull/Bear and the baskets other than USD were added on 2026-12-01; their spreads are assumed too.
     volatility('R_10', 'Volatility 10 Index', 3, 6000, 0.6),
     volatility('R_25', 'Volatility 25 Index', 3, 2500, 1.2),
     volatility('R_50', 'Volatility 50 Index', 4, 200, 0.05),
@@ -33,8 +34,30 @@
     step('stpRNG3', 'Step Index 300', 13300, 0.3),
     step('stpRNG4', 'Step Index 400', 9200, 0.4),
     step('stpRNG5', 'Step Index 500', 3800, 0.5),
-    synthetic('BOOM1000', 'Boom 1000 Index', 'Boom & Crash', 4, 15000, 1.5),
-    synthetic('CRASH1000', 'Crash 1000 Index', 'Boom & Crash', 4, 7000, 1.5),
+    boomCrash('BOOM50', 'Boom 50 Index', 3, 101700),
+    boomCrash('BOOM99', 'Boom 99 Index', 3, 106500),
+    boomCrash('BOOM100', 'Boom 100 Index', 3, 97200),
+    boomCrash('BOOM150N', 'Boom 150 Index', 5, 9710),
+    boomCrash('BOOM200', 'Boom 200 Index', 3, 101300),
+    boomCrash('BOOM300N', 'Boom 300 Index', 3, 485),
+    boomCrash('BOOM500', 'Boom 500 Index', 3, 5850),
+    boomCrash('BOOM600', 'Boom 600 Index', 3, 5650),
+    boomCrash('BOOM900', 'Boom 900 Index', 3, 9300),
+    boomCrash('BOOM1000', 'Boom 1000 Index', 3, 15760),
+    boomCrash('CRASH50', 'Crash 50 Index', 3, 99900),
+    boomCrash('CRASH99', 'Crash 99 Index', 3, 95600),
+    boomCrash('CRASH100', 'Crash 100 Index', 3, 93600),
+    boomCrash('CRASH150N', 'Crash 150 Index', 5, 9420),
+    boomCrash('CRASH200', 'Crash 200 Index', 3, 102400),
+    boomCrash('CRASH300N', 'Crash 300 Index', 3, 2590),
+    boomCrash('CRASH500', 'Crash 500 Index', 3, 2710),
+    boomCrash('CRASH600', 'Crash 600 Index', 3, 21800),
+    boomCrash('CRASH900', 'Crash 900 Index', 3, 17200),
+    boomCrash('CRASH1000', 'Crash 1000 Index', 3, 5560),
+    synthetic('RB100', 'Range Break 100 Index', 'Range Break indices', 1, 48600, 4.9),
+    synthetic('RB200', 'Range Break 200 Index', 'Range Break indices', 1, 71900, 7.2),
+    synthetic('RDBULL', 'Bull Market Index', 'Bull & Bear', 4, 980, 0.2),
+    synthetic('RDBEAR', 'Bear Market Index', 'Bull & Bear', 4, 1010, 0.2),
     {
       symbol: 'frxXAUUSD', name: 'Gold / US Dollar', shortName: 'XAUUSD', group: 'Gold',
       decimals: 2, pipSize: 0.1, contractSize: 100, minLot: 0.01, lotStep: 0.01,
@@ -47,11 +70,11 @@
     usdPair('frxUSDJPY', 'USDJPY', 'US Dollar / Yen', 'usd-base', 150),
     usdPair('frxUSDCAD', 'USDCAD', 'US Dollar / Loonie', 'usd-base', 1.36),
     usdPair('frxUSDCHF', 'USDCHF', 'US Dollar / Franc', 'usd-base', 0.88),
-    {
-      symbol: 'WLDUSD', name: 'USD Basket Index', shortName: 'USD Basket', group: 'USD pairs',
-      decimals: 3, pipSize: 0.001, contractSize: 1, minLot: 0.01, lotStep: 0.01,
-      spread: 0.02, pnlConversion: 'usd-quoted', demoPrice: 100,
-    },
+    basket('WLDUSD', 'USD Basket', 1270, 0.02),
+    basket('WLDEUR', 'EUR Basket', 1040, 0.02),
+    basket('WLDGBP', 'GBP Basket', 1010, 0.02),
+    basket('WLDAUD', 'AUD Basket', 910, 0.02),
+    basket('WLDXAU', 'Gold Basket', 850000, 17),
   ];
 
   // This function builds one Deriv synthetic market. synthetic: true marks it as random-number driven.
@@ -76,6 +99,21 @@
   // This function builds one Step index. Deriv quotes them to 1 decimal, with a contract size of 10.
   function step(symbol, name, demoPrice, spread) {
     return synthetic(symbol, name, 'Step indices', 1, demoPrice, spread, 10);
+  }
+
+  // This function builds one Boom or Crash index. Spread is assumed at 0.01% of price, like Boom 1000's listed figure.
+  function boomCrash(symbol, name, decimals, demoPrice) {
+    const spread = Number((demoPrice * 0.0001).toFixed(decimals));
+    return synthetic(symbol, name, 'Boom & Crash', decimals, demoPrice, spread);
+  }
+
+  // This function builds one Deriv basket index (a currency or gold against a basket). Quoted to 3 decimals.
+  function basket(symbol, shortName, demoPrice, spread) {
+    return {
+      symbol, name: `${shortName} Index`, shortName, group: 'Basket indices',
+      decimals: 3, pipSize: 0.001, contractSize: 1, minLot: 0.01, lotStep: 0.01,
+      spread, pnlConversion: 'usd-quoted', demoPrice,
+    };
   }
 
   function usdPair(symbol, shortName, name, pnlConversion, demoPrice) {
