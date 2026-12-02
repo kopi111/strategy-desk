@@ -94,7 +94,15 @@
 
   /** This function loads the saved settings on top of the defaults. */
   function load() {
-    return moveOffOldDerivAddress(mergeDeep(clone(DEFAULTS), APA.storage.readJson(STORAGE_KEY)));
+    return dropRemovedMarkets(moveOffOldDerivAddress(mergeDeep(clone(DEFAULTS), APA.storage.readJson(STORAGE_KEY))));
+  }
+
+  /** This function forgets saved markets that are no longer listed, so an old browser does not open a dead chart. */
+  function dropRemovedMarkets(settings) {
+    const listed = new Set(APA.instruments.defaults.map((instrument) => instrument.symbol));
+    if (!listed.has(settings.selected.symbol)) settings.selected.symbol = DEFAULTS.selected.symbol;
+    settings.alerts.symbols = settings.alerts.symbols.filter((symbol) => listed.has(symbol));
+    return settings;
   }
 
   /** This function swaps an old saved Deriv address for the new one, so old browsers do not stay on DEMO. */

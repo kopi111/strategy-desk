@@ -160,7 +160,7 @@
       const slot = this.slot('scanner');
       const { rows, running, progress } = this.scan;
       slot.innerHTML = `
-        <div class="panel-head"><div><h2>${APA.icons.radar}Market scanner</h2><p>Deriv synthetics, XAUUSD and USD pairs</p></div>
+        <div class="panel-head"><div><h2>${APA.icons.radar}Market scanner</h2><p>Deriv Volatility, Jump and Step indices, XAUUSD and USD pairs</p></div>
           <button class="button button-ghost button-small" data-action="scan" ${running ? 'disabled' : ''}>${running ? 'Scanning…' : 'Scan all'}</button></div>
         ${running ? `<div class="progress" aria-label="Scan progress"><div style="width:${progress}%"></div></div>` : ''}
         ${rows.length ? `<div class="table-wrap"><table><thead><tr><th>Market</th><th>Bias</th><th>Signal</th></tr></thead><tbody>

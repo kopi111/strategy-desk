@@ -71,9 +71,20 @@ DEFAULT_SPREAD = 0.00012
 
 
 def load_synthetics():
-    """Spread and price decimals of each Deriv synthetic, from the dashboard's instruments.js."""
-    found = re.findall(r"synthetic\('([^']+)', '[^']+', (\d+), [\d.]+, ([\d.e-]+)", INSTRUMENTS_FILE.read_text())
-    return {symbol: (float(spread), int(decimals)) for symbol, decimals, spread in found}
+    """Spread, price decimals and contract size of each Deriv synthetic, from the dashboard's instruments.js."""
+    text = INSTRUMENTS_FILE.read_text()
+    found = {}
+    for symbol, decimals, spread in re.findall(r"volatility\('([^']+)', '[^']+', (\d+), [\d.]+, ([\d.e-]+)\)", text):
+        found[symbol] = (float(spread), int(decimals), 1)
+    for symbol, spread in re.findall(r"jump\('([^']+)', '[^']+', [\d.]+, ([\d.e-]+)\)", text):
+        found[symbol] = (float(spread), 2, 1)
+    for symbol, spread in re.findall(r"step\('([^']+)', '[^']+', [\d.]+, ([\d.e-]+)\)", text):
+        found[symbol] = (float(spread), 1, 10)
+    for symbol, decimals, spread in re.findall(r"synthetic\('([^']+)', '[^']+', '[^']+', (\d+), [\d.]+, ([\d.e-]+)\)", text):
+        found[symbol] = (float(spread), int(decimals), 1)
+    if not found:
+        raise RuntimeError(f"No synthetic markets found in {INSTRUMENTS_FILE} - lot sizes would be wrong")
+    return found
 
 
 SYNTHETICS = load_synthetics()
@@ -164,11 +175,13 @@ class DerivFeed:
 def risk_per_min_lot(symbol, distance, price):
     """Dollars lost if the stop is hit with the smallest lot (0.01)."""
     if symbol in SYNTHETICS:
-        return distance * 0.01             # synthetics: 1 lot = $1 per point
+        return distance * 0.01 * SYNTHETICS[symbol][2]   # synthetics: 1 lot = $1 per point x contract size
     if symbol == "frxXAUUSD":
         return distance * 1.0              # 0.01 lot = 1 ounce
     if symbol.startswith("frxUSD"):
         return distance * 1000 / price     # 0.01 lot = 1,000 units, profit in the other currency
+    if not symbol.startswith("frx"):
+        raise ValueError(f"{symbol} is not a known market - no lot size given")
     return distance * 1000                 # 0.01 lot = 1,000 units, profit already in USD
 
 
@@ -176,7 +189,7 @@ def lot_advice(symbol, entry, stop, balance, risk_percent):
     """Lot size for the planned risk, or a warning when even 0.01 lot is too big."""
     planned = balance * risk_percent / 100
     per_min_lot = risk_per_min_lot(symbol, abs(entry - stop), entry)
-    lots = math.floor(planned / per_min_lot) * 0.01
+    lots = math.floor(planned / per_min_lot + 1e-9) * 0.01   # small allowance so exactly 1% is not refused by rounding
     if lots >= 0.01:
         note = " - check the MT5 minimum lot for this index" if symbol in SYNTHETICS else ""
         return f"Lot {lots:.2f} (risks ${lots / 0.01 * per_min_lot:.2f} = {risk_percent:g}% of ${balance:g}){note}"

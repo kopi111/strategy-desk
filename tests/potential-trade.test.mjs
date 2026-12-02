@@ -76,7 +76,7 @@ test('the pages never call a losing or untested market proven', () => {
 
 test('every Volatility index on the Desk has a backtest figure', () => {
   const vix = APA.instruments.defaults.filter((instrument) => instrument.name.startsWith('Volatility'));
-  assert.equal(vix.length, 18);
+  assert.equal(vix.length, 13); // Deriv's feed dropped V15, V30, V90, V150 (1s) and V250 (1s) in Nov 2026.
   for (const instrument of vix) assert.doesNotMatch(APA.potentialTradeBacktest.describe(instrument.symbol).text, /not tested/, instrument.symbol);
 });
 

@@ -259,6 +259,8 @@
       if (!this.chart || this.isLoadingPlan) return;
       if (this.app.market.status.kind !== 'live') { this.showTradePlan({ status: 'none', side: 'none', reason: 'Potential trades only run on live Deriv prices.' }, symbol); return; }
       this.isLoadingPlan = true;
+      // Clear the last market's levels at once, so they are never shown on this market's chart while it loads.
+      this.showTradePlan({ status: 'none', side: 'none', reason: 'Checking this market…' }, symbol);
       try {
         const plan = await APA.potentialTrade.forMarket(this.app.market, symbol);
         if (symbol === this.app.symbol) this.showTradePlan(plan, symbol);
@@ -300,6 +302,8 @@
       if (!this.app.settings.chart.showApaConfirm) { this.showApaSignals(null, symbol); return; }
       if (this.app.market.status.kind !== 'live') { this.showApaSignals({ error: 'APA signals only run on live Deriv prices.' }, symbol); return; }
       this.isLoadingApa = true;
+      // Clear the last market's APA lines at once, so they are never shown on this market's chart while it loads.
+      this.showApaSignals({ error: 'Checking this market…' }, symbol);
       try {
         const result = await APA.apaConfirm.forMarket(this.app.market, this.app.instrument(symbol), this.app.settings.chart.apaConfirmMode);
         if (symbol === this.app.symbol) this.showApaSignals(result, symbol);

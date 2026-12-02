@@ -84,7 +84,7 @@
   }
 
   function modelKindFor(instrument) {
-    return instrument.group === 'Deriv synthetics' ? 'synthetic' : 'real';
+    return instrument.synthetic ? 'synthetic' : 'real';
   }
 
   function stanceOf(probability, margin) {

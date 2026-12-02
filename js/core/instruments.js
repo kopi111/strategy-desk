@@ -6,30 +6,35 @@
   // pnlConversion: 'usd-quoted' means one price unit per contract is worth 1 USD;
   // 'usd-base' (USDJPY, USDCAD, USDCHF) means profit lands in the quote currency and is divided by price.
   const DEFAULT_INSTRUMENTS = [
-    // Spreads for V15, V30, V90 and the 1s markets below V75 are not published figures. They use the nearest listed
-    // market's spread as a share of price, so check them on your own account in Settings → Instruments.
-    synthetic('R_10', 'Volatility 10 Index', 3, 6000, 0.6),
-    synthetic('R_15', 'Volatility 15 Index', 3, 103000, 12.7),
-    synthetic('R_25', 'Volatility 25 Index', 3, 2500, 1.2),
-    synthetic('R_30', 'Volatility 30 Index', 3, 94800, 38.9),
-    synthetic('R_50', 'Volatility 50 Index', 4, 200, 0.05),
-    synthetic('R_75', 'Volatility 75 Index', 4, 40000, 25),
-    synthetic('R_90', 'Volatility 90 Index', 3, 141000, 98.9),
-    synthetic('R_100', 'Volatility 100 Index', 2, 1200, 0.4),
-    synthetic('1HZ10V', 'Volatility 10 (1s) Index', 2, 9500, 1.2),
-    synthetic('1HZ15V', 'Volatility 15 (1s) Index', 3, 13700, 1.7),
-    synthetic('1HZ25V', 'Volatility 25 (1s) Index', 2, 911000, 374),
-    synthetic('1HZ30V', 'Volatility 30 (1s) Index', 3, 6170, 2.5),
-    synthetic('1HZ50V', 'Volatility 50 (1s) Index', 2, 202000, 102),
-    synthetic('1HZ75V', 'Volatility 75 (1s) Index', 2, 3000, 2),
-    synthetic('1HZ90V', 'Volatility 90 (1s) Index', 3, 30700, 9.3),
-    synthetic('1HZ100V', 'Volatility 100 (1s) Index', 2, 900, 0.4),
-    synthetic('1HZ150V', 'Volatility 150 (1s) Index', 2, 54, 0.02),
-    synthetic('1HZ250V', 'Volatility 250 (1s) Index', 5, 0.24, 0.00007),
-    synthetic('BOOM1000', 'Boom 1000 Index', 4, 15000, 1.5),
-    synthetic('CRASH1000', 'Crash 1000 Index', 4, 7000, 1.5),
-    synthetic('stpRNG', 'Step Index', 1, 8000, 0.1, 10),
-    synthetic('stpRNG2', 'Step Index 200', 1, 10000, 0.2, 10),
+    // Spreads for V30 (1s), V90 (1s), the 1s markets below V75, all Jump indices and Step 300/400/500 are not published
+    // figures. They use the nearest listed market's spread as a share of price, so check them on your own account in
+    // Settings → Instruments. V15, V30, V90, V150 (1s) and V250 (1s) were removed on 2026-11-30: Deriv's public feed
+    // answers "Invalid symbol" for them, so their charts could never load.
+    volatility('R_10', 'Volatility 10 Index', 3, 6000, 0.6),
+    volatility('R_25', 'Volatility 25 Index', 3, 2500, 1.2),
+    volatility('R_50', 'Volatility 50 Index', 4, 200, 0.05),
+    volatility('R_75', 'Volatility 75 Index', 4, 40000, 25),
+    volatility('R_100', 'Volatility 100 Index', 2, 1200, 0.4),
+    volatility('1HZ10V', 'Volatility 10 (1s) Index', 2, 9500, 1.2),
+    volatility('1HZ15V', 'Volatility 15 (1s) Index', 3, 13700, 1.7),
+    volatility('1HZ25V', 'Volatility 25 (1s) Index', 2, 911000, 374),
+    volatility('1HZ30V', 'Volatility 30 (1s) Index', 3, 6170, 2.5),
+    volatility('1HZ50V', 'Volatility 50 (1s) Index', 2, 202000, 102),
+    volatility('1HZ75V', 'Volatility 75 (1s) Index', 2, 3000, 2),
+    volatility('1HZ90V', 'Volatility 90 (1s) Index', 3, 30700, 9.3),
+    volatility('1HZ100V', 'Volatility 100 (1s) Index', 2, 900, 0.4),
+    jump('JD10', 'Jump 10 Index', 88800, 11.2),
+    jump('JD25', 'Jump 25 Index', 121000, 49.7),
+    jump('JD50', 'Jump 50 Index', 81700, 41),
+    jump('JD75', 'Jump 75 Index', 3700, 2.5),
+    jump('JD100', 'Jump 100 Index', 35, 0.016),
+    step('stpRNG', 'Step Index 100', 7400, 0.1),
+    step('stpRNG2', 'Step Index 200', 11600, 0.2),
+    step('stpRNG3', 'Step Index 300', 13300, 0.3),
+    step('stpRNG4', 'Step Index 400', 9200, 0.4),
+    step('stpRNG5', 'Step Index 500', 3800, 0.5),
+    synthetic('BOOM1000', 'Boom 1000 Index', 'Boom & Crash', 4, 15000, 1.5),
+    synthetic('CRASH1000', 'Crash 1000 Index', 'Boom & Crash', 4, 7000, 1.5),
     {
       symbol: 'frxXAUUSD', name: 'Gold / US Dollar', shortName: 'XAUUSD', group: 'Gold',
       decimals: 2, pipSize: 0.1, contractSize: 100, minLot: 0.01, lotStep: 0.01,
@@ -49,12 +54,28 @@
     },
   ];
 
-  function synthetic(symbol, name, decimals, demoPrice, spread, contractSize = 1) {
+  // This function builds one Deriv synthetic market. synthetic: true marks it as random-number driven.
+  function synthetic(symbol, name, group, decimals, demoPrice, spread, contractSize = 1) {
     return {
-      symbol, name, shortName: name.replace(' Index', ''), group: 'Deriv synthetics',
+      symbol, name, shortName: name.replace(' Index', ''), group, synthetic: true,
       decimals, pipSize: Math.pow(10, -decimals), contractSize, minLot: 0.001, lotStep: 0.001,
       spread, pnlConversion: 'usd-quoted', demoPrice,
     };
+  }
+
+  // This function builds one Volatility index.
+  function volatility(symbol, name, decimals, demoPrice, spread) {
+    return synthetic(symbol, name, 'Volatility indices', decimals, demoPrice, spread);
+  }
+
+  // This function builds one Jump index. Deriv quotes them to 2 decimals.
+  function jump(symbol, name, demoPrice, spread) {
+    return synthetic(symbol, name, 'Jump indices', 2, demoPrice, spread);
+  }
+
+  // This function builds one Step index. Deriv quotes them to 1 decimal, with a contract size of 10.
+  function step(symbol, name, demoPrice, spread) {
+    return synthetic(symbol, name, 'Step indices', 1, demoPrice, spread, 10);
   }
 
   function usdPair(symbol, shortName, name, pnlConversion, demoPrice) {
