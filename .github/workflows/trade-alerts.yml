@@ -1,4 +1,5 @@
-# Scans kopi's Deriv markets every 10 minutes and sends a Telegram alert only when a new APA trade opens.
+# Scans kopi's Deriv markets every 10 minutes and sends a Telegram alert only when a new APA trade opens,
+# plus the order-block strategy (30m + 5m, 2.5R) on Step 100-500 when it sets a limit order.
 name: Deriv trade alerts
 
 on:
@@ -34,6 +35,13 @@ jobs:
           key: sent-trades-${{ github.run_id }}
           restore-keys: sent-trades-
       - run: node alerts/trade-alerts.mjs
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install --quiet numpy pandas websockets
+      # Order-block alerts on the Step indices; runs even if the APA scan failed.
+      - run: python3 alerts/order_block_alerts.py
+        if: always()
       - uses: actions/cache/save@v4
         if: always() && hashFiles('sent-trades.json') != ''
         with:

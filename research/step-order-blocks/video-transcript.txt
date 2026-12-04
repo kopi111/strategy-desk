@@ -1,0 +1,268 @@
+[00:00] Hey, traders, and welcome to another episode of Smart Risk.
+[00:04] Most traders think that once they identify an order block, all they need to do is wait
+[00:08] for price to return, enter a trade, and expect a reversal.
+[00:12] But here's the problem.
+[00:14] Not every order block is worth trading.
+[00:16] And that's exactly why so many traders keep getting stopped out, even when their setups
+[00:20] look perfect.
+[00:22] In today's video, I'm going to show you how to identify high-quality order blocks,
+[00:26] what separates the strongest ones from those that are likely to fail, and most importantly,
+[00:31] how to use them to find high-probability trading opportunities.
+[00:35] We'll also break down a powerful order block trading strategy, including the exact conditions,
+[00:41] entry confirmations, and techniques I personally look for before taking a trade.
+[00:46] So make sure you watch until the end because I'll walk you through everything step by
+[00:49] step and show you how to apply it on real charts.
+[00:52] See you after the intro.
+[01:04] Welcome back, traders.
+[01:05] So let's get started.
+[01:07] Before we get into the technical details, let's start with the basics.
+[01:11] What exactly is an order block?
+[01:13] In smart money trading, order blocks are often described as the footprints of institutional
+[01:18] activity, areas where large players are believed to have built positions before a strong move.
+[01:24] On the chart, we usually look for these zones near the origin of a powerful move that
+[01:28] breaks market structure.
+[01:31] Simply put, we're identifying the area price moved away from before breaking through a
+[01:35] previous high or low.
+[01:38] So why does this matter?
+[01:39] Because when price returns to that area, we can potentially see a strong reaction or even
+[01:44] a reversal.
+[01:45] But not every order block is worth trading.
+[01:47] The context around it is what really matters.
+[01:50] And that's exactly what we're going to break down in the next parts.
+[01:54] But now, let's see how to identify order blocks using candlestick patterns.
+[01:58] In a bearish scenario, a bearish order block is the last up-close candle, or series of
+[02:04] up-close candles, formed right before a strong bearish move that leads to a break of structure.
+[02:10] The exact opposite applies to a bullish order block.
+[02:14] It's the last down-close candle, or series of down-close candles, formed right before
+[02:19] a strong bullish move that breaks a structure.
+[02:22] Now, here comes an important question.
+[02:25] Are all order blocks worth trading?
+[02:27] And should we consider every order block a potential reversal zone?
+[02:31] The answer is absolutely not.
+[02:34] In fact, this is one of the most common mistakes traders make.
+[02:37] They identify every order block on the chart as a potential reversal area and try to trade
+[02:42] all of them.
+[02:43] But here's the thing.
+[02:44] For an order block to be considered high-quality and tradable, it needs to meet two sets of
+[02:49] criteria.
+[02:51] What characteristics of the order block itself and the right market conditions?
+[02:55] So let's start with the characteristics.
+[02:58] The first important characteristic is that a high-quality order block should create a
+[03:01] clear imbalance, or fair value gap, during the move away from the zone.
+[03:07] As you probably know, price often returns to areas of inefficiency to rebalance them.
+[03:12] And when an order block is followed by a strong displacement that leaves behind a fair
+[03:15] value gap, it can make that area more interesting to watch when price eventually returns.
+[03:22] The second characteristic is a liquidity sweep.
+[03:25] Ideally, we want to see the order block candle sweep the high or low of the previous candle
+[03:29] before price makes its strong expansion move.
+[03:33] For example, in a bullish scenario, the order block candle takes out the previous candles
+[03:37] low before price aggressively pushes higher.
+[03:41] The opposite applies to a bearish order block, where the candle sweeps the previous candle's
+[03:45] high before the bearish expansion begins.
+[03:48] This liquidity grab can add another layer of confirmation to the setup.
+[03:53] The third characteristic is that the move originating from the order block should lead
+[03:56] to a clear break of structure or change of character.
+[04:00] But here's an important detail.
+[04:02] We want to see a full candle body close beyond the previous major swing high or low, not
+[04:08] just a temporary wick penetration.
+[04:10] Why?
+[04:11] Because a wick above a previous high or below a previous low can simply represent a liquidity
+[04:16] sweep rather than a genuine structural break.
+[04:19] So if price only briefly breaks the level with a wick and immediately reverses, we shouldn't
+[04:24] automatically consider that a confirmed break of structure.
+[04:28] The fourth characteristic is having a clear higher time frame liquidity target in the
+[04:31] direction of the expected move.
+[04:34] This could be liquidity resting above equal highs or below equal lows, significant daily
+[04:39] highs or lows, or important levels from previous trading sessions.
+[04:43] And here's why this matters.
+[04:45] A clear liquidity target gives price a logical destination and helps us determine whether
+[04:50] there's enough room for the trade to develop.
+[04:53] For example, imagine you've identified a bullish order block that meets all three previous
+[04:57] criteria.
+[04:59] But just above your entry, there's a major resistance area or opposing liquidity zone
+[05:03] that could limit the upside.
+[05:06] Even though the order block looks technically perfect, the available reward might not justify
+[05:10] the risk.
+[05:11] And that's exactly why we need to evaluate the potential target before entering a trade.
+[05:16] If there's no clear target with enough room for a reasonable risk-to-reward ratio, sometimes
+[05:21] the best trade is no trade at all.
+[05:24] Now, these four characteristics can help us separate stronger order blocks from weaker
+[05:28] ones.
+[05:29] But here's something most traders overlook.
+[05:32] Knowing an order block that meets all four criteria isn't necessarily worth trading.
+[05:37] Because identifying a high-quality order block is only half the equation.
+[05:41] The other half is understanding the market conditions in which that order block forms.
+[05:46] And that's where our next set of filters comes in.
+[05:49] These market conditions help us narrow down our setups even further and focus on the
+[05:53] A-plus trading opportunities we're actually looking for.
+[05:57] But before we continue, if you're a trader with a proven strategy but limited trading
+[06:01] level, goat-funded trader is a platform worth checking out.
+[06:05] They offer a variety of funding programs, including one-step, two-step, as well as instant
+[06:10] funding options.
+[06:12] You can trade on popular platforms with profit splits of up to 100%.
+[06:17] One thing that makes goat-funded traders stand out is its competitive pricing.
+[06:21] They offer regular discounts, making it cheaper to get started.
+[06:25] Payouts are typically processed within two business days, with several payment methods
+[06:29] available.
+[06:30] However, before purchasing a challenge, make sure you understand the rules and payout requirements.
+[06:36] For more details, check out goat-funded traders' official website and social media channels.
+[06:41] You'll find the links in the description.
+[06:45] The first condition we want to see before trading an order block is higher time frame
+[06:49] delivery.
+[06:50] So, what exactly does that mean?
+[06:53] Before considering an order block as a potential trading opportunity, we want to see price
+[06:57] originate from a key, higher time frame area of interest.
+[07:02] This could be a supply or demand zone, a fair value gap, or a major liquidity level that
+[07:07] price has just swept.
+[07:09] Only after that do we start looking for an order block on a lower time frame.
+[07:14] And here's why these matters.
+[07:15] You can't just trade every order block that forms randomly on the chart.
+[07:20] Without the right higher time frame context, an order block can simply act as an inducement
+[07:24] or form during a temporary retracement before price continues in its original direction.
+[07:30] Let me show you what I mean.
+[07:32] Imagine price is moving in a clear, bearish trend, but suddenly starts making a deeper
+[07:37] retracement.
+[07:39] During that pullback, price reacts briefly to a nearby supply zone, then pushes higher
+[07:44] and breaks above a short-term structural high.
+[07:47] And this is where many traders get trapped.
+[07:50] They immediately label that break as a change of character, assume the bearish trend is
+[07:54] higher, and start looking for buying opportunities.
+[07:57] They identify the newly formed bullish order block, enter a long position, and place their
+[08:02] stop loss just below the zone.
+[08:05] At first, everything looks promising.
+[08:08] Price starts pushing higher.
+[08:10] But shortly after, sellers regain control, price breaks through the order block, and
+[08:15] those early buyers get stopped out as the market continues in its original bearish direction.
+[08:20] So what went wrong?
+[08:22] The order block formed without enough higher time frame context to support a bullish reversal.
+[08:27] And that's exactly why higher time frame delivery should be one of the first things
+[08:31] you check before considering an order block.
+[08:33] Now, you might be wondering, which time frames should we use to identify these higher time
+[08:38] frame areas?
+[08:40] And should we use different time frames depending on the type of setup?
+[08:43] Well, there are a few combinations I personally prefer.
+[08:48] Let's start with supply and demand zones.
+[08:51] If price taps into a key 4-hour supply or demand zone and shows a clear rejection, I usually
+[08:57] zoom into the 15-minute chart and look for a high-quality order block that forms after
+[09:01] that reaction.
+[09:03] The same concept applies if price taps into the 1-hour time frame's order block and
+[09:08] shows rejection.
+[09:09] We can zoom into the 5-minute or even the 1-minute chart to look for a suitable lower
+[09:14] time frame order block to open a position.
+[09:18] But remember, simply touching a higher time frame zone doesn't automatically make
+[09:22] every lower time frame order block valid.
+[09:25] We still need the right price action and confirmation.
+[09:28] Now, when it comes to liquidity sweeps, I mainly focus on two specific scenarios.
+[09:35] The first is when price sweeps a major swing high or low on the 1-hour chart.
+[09:41] Once that liquidity has been taken, I zoom into the 5-minute chart and look for a high-quality
+[09:46] order block that forms right after the sweep.
+[09:49] The second scenario involves the previous session's high or low on the 15-minute time frame.
+[09:55] When price sweeps one of these key liquidity levels, I move to the 5-minute or 1-minute
+[09:59] chart and look for a high-quality order block or another suitable PD array that forms
+[10:04] after the sweep.
+[10:06] In both scenarios, the idea is the same.
+[10:09] We first want to see price take liquidity from an important higher time frame or session
+[10:13] level before looking for an entry on the lower time frame.
+[10:19] But personally, I prefer using order blocks on higher time frames, such as the 15-minute
+[10:24] chart or above, as key areas of interest where I expect price to react when it returns.
+[10:30] I generally avoid using order blocks on very low time frames, like the 1-minute or 2-minute
+[10:35] chart for direct trade entries.
+[10:38] The second important condition for identifying a high-quality order block is liquidity.
+[10:43] Before considering an order block for trading, we need to identify where liquidity is resting
+[10:48] around it and whether price has already swept that liquidity.
+[10:52] Liquidity refers to areas where large numbers of orders are likely to be concentrated, such
+[10:57] as above equal highs or below equal lows.
+[11:01] So why does this matter?
+[11:02] Let's say we've identified a bullish order block.
+[11:05] Ideally, we want to see price sweep the sell-side liquidity resting below equal lows
+[11:10] before reaching our order block.
+[11:13] This can provide additional confirmation for a potential bullish reversal.
+[11:17] But here's something important.
+[11:19] If a key liquidity remains unswept beyond our order block, there's a possibility that price
+[11:24] could break through the zone to reach that liquidity.
+[11:27] That's why understanding where liquidity is located and whether it's already been
+[11:31] taken can help us identify more promising order blocks and avoid weaker setups.
+[11:36] However, a liquidity sweep alone doesn't guarantee a reversal.
+[11:41] We still need the right market context and confirmation.
+[11:45] Now that we've covered the characteristics and market conditions needed to identify a
+[11:48] high-quality, tradable order block, it's time to put everything together.
+[11:53] In this next section, I'm going to break down one of my favorite order block trading
+[11:57] strategies designed to help us identify high-quality A plus trading opportunities.
+[12:03] So how does this setup actually work?
+[12:06] In a bullish scenario, we're looking for price to sweep a key sell-side liquidity
+[12:09] level, form a high-quality bullish order block, and eventually return to that zone.
+[12:15] When price revisits the order block, we want to see a clear rejection that signals a potential
+[12:20] bullish reversal.
+[12:22] The exact opposite applies in a bearish scenario.
+[12:26] It's not as simple as buying or selling every time price touches an order block.
+[12:31] For this strategy to work effectively, several specific conditions need to line up.
+[12:35] So let's break down the entire process step by step and see exactly how to apply it on
+[12:40] real charts.
+[12:43] The first step is to identify a valid liquidity sweep on a higher timeframe, preferably the
+[12:47] 15-minute or 30-minute chart.
+[12:51] Let's focus on a bearish scenario.
+[12:53] We're looking for price to sweep a key buy-side liquidity level, such as a previous swing
+[12:58] high or equal high, and then show a strong bearish reaction.
+[13:03] Ideally, this rejection should lead to a clear break of structure or change of character, confirming
+[13:08] that sellers are starting to take control.
+[13:11] Once that happens, we identify the bearish order block associated with the liquidity
+[13:15] sweep and the subsequent structural break.
+[13:18] Now, before considering that order block as a potential trading opportunity, we need to
+[13:24] make sure it meets the high-quality criteria we covered earlier.
+[13:28] If everything lines up, that order block becomes our higher timeframe area of interest, a zone
+[13:34] where we'll be watching for a potential bearish reaction when price returns.
+[13:38] But identifying the zone is only the first part of the setup.
+[13:42] We still need a precise entry model.
+[13:45] To execute this strategy, I prefer using two specific timeframe combinations.
+[13:51] The first is the 15-minute and 1-minute combination.
+[13:54] The second approach is the 30-minute and 5-minute combination.
+[13:59] Now let's start with the 15-minute and 1-minute combination.
+[14:02] Once the price returns to our high-quality bearish order block on the 15-minute chart,
+[14:07] we zoom into the 1-minute chart.
+[14:09] At this point, we're looking for a bullish fair value gap to be violated by a strong
+[14:13] bearish move, turning it into a bearish inversion fair value gap.
+[14:18] Once the inversion fair value gap forms, it can act as a new resistance zone, giving
+[14:23] us a potential area to look for a short entry.
+[14:26] And if we also get a market structure shift at the same time, that adds another layer
+[14:30] of confirmation and makes the setup even more interesting.
+[14:33] From there, we can look for price to retrace into the newly formed IFVG before potentially
+[14:39] continuing lower toward the next sell-side liquidity level.
+[14:43] Now, when it comes to entering a trade using this model, we have two different options.
+[14:48] Option 1 is to enter immediately after the IFVG is confirmed, opening a short position
+[14:53] at the next candle's open, and placing the stop loss just above the most recent swing
+[14:58] high.
+[15:00] Option 2 is to place a sell limit order at the lower boundary of the newly formed IFVG
+[15:05] and wait for price to retrace into the zone to trigger our entry.
+[15:09] The main difference is that the first approach allows us to enter without waiting for a
+[15:13] pullback, while the second offers a potentially better entry price.
+[15:17] Although there's always a chance price won't retrace far enough to trigger our order.
+[15:21] Now, what about our take profit target?
+[15:25] There are a few different ways to approach this.
+[15:28] For a more conservative target, we can aim for the nearest sell-side liquidity level
+[15:31] on the one-minute chart.
+[15:34] But if we're looking to capture a larger move, we can target a significant sell-side
+[15:38] liquidity level on the 15-minute or 30-minute chart.
+[15:42] Another option is to use a fixed risk-to-reward ratio, such as 2.5, R, or 3R, depending on
+[15:49] your trading style and how much room price has to move.
+[15:52] Now, if you prefer trading with the 30-minute and 5-minute timeframe combination, the approach
+[15:57] is slightly different.
+[15:59] Once price returns to our higher timeframe order block, we zoom into the 5-minute chart
+[16:04] and look for signs of a potential reversal.
+[16:07] This could be a market structure shift, or a clear change of character after price mitigates
+[16:12] the higher timeframe order block, giving us our first layer of confirmation that sellers
+[16:16] may be taking control.
+[16:19] Once that structural shift is confirmed, the next step is to identify a high-quality bearish
+[16:24] order block responsible for the move.
+[16:26] This is typically the last up-close candle, or series of up-close candles, formed right
+[16:31] before the strong bearish displacement that caused the structural shift.
+[16:35] Of course, we still want to make sure this order block meets the high-quality criteria
+[16:40] we covered earlier.
+[16:41] If everything lines up, we can place a sell limit order at the lower boundary of the newly
+[16:46] formed bearish order block and wait for price to retrace into the zone to trigger our entry.
+[16:51] That's it, traders!
+[16:53] Thanks for watching!
+[16:54] I hope you found this video valuable.
+[16:56] If you did, hit subscribe and turn on notifications so you never miss an update.
+[17:01] Drop a comment below with your thoughts or topics you'd like to see next.
+[17:05] Your support means the world to us.
+[17:07] See you in the next video!
