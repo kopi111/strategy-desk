@@ -72,6 +72,17 @@ the other markets without a figure have not been tested. If the rule changes, ru
 Deriv's public `app_id` 1089 refuses live streaming, so the chart polls for the newest candle every 10 seconds. A
 registered app id would use streaming automatically.
 
+## No-wick strategy (omarnowick video)
+
+The Chart page marks the no-wick setups (NW BUY / NW SELL) on live Deriv candles and draws the live limit order
+(entry, stop, 1:1 target; dashed while waiting). "Hide no-wick" turns it off. Rules: trend by body-close break of
+structure with a 3-step flip; a candle with no bottom wick in an uptrend (no top wick in a downtrend) sets a limit at
+its open; stop at the confirmed higher low / lower high plus 10% room; fill within 10 candles. Code: `js/core/no-wick.js`,
+the same rules as `research/no-wick/` (`tests/no-wick.test.mjs` checks they give the same setups).
+Telegram: `alerts/no_wick_alerts.py` runs in the GitHub trade-alerts job every 10 minutes on 13 Vix, gold and 7 FX pairs
+and sends each new order once (`--dry-run`, `--replay 24`).
+Backtest (`research/no-wick/RESULTS.md`): no edge. Vix 49% win, forex and gold 47%, all lose after spread.
+
 ## Phone alerts (Telegram)
 
 `alerts/telegram-watcher.mjs` runs the same alert rules without a browser, as a background service, and sends setups to
@@ -110,6 +121,7 @@ Training, results and the parity check are in [`ml/README.md`](ml/README.md).
 node tests/engine.test.mjs                       # includes a no-look-ahead check
 node tests/smart-money.test.mjs                  # markup detectors, alert watcher, no-look-ahead
 node tests/telegram.test.mjs                     # phone alerts, with a fake Telegram
+node tests/no-wick.test.mjs                      # no-wick chart code = the Python rules
 node tests/potential-trade.test.mjs              # potential trade levels and backtest wording
 python3 -m http.server 8765 & node tests/e2e.mjs # clicks every view; fails on console errors or sideways scroll
 ```

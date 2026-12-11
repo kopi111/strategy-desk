@@ -80,3 +80,6 @@ research/cinco-apa/output/
 
 # Trade alerts already sent (local runs)
 alerts/.sent-trades.json
+
+# No-wick backtest caches (rebuilt from the candle files)
+research/no-wick/cache/

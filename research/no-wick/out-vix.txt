@@ -1,0 +1,20 @@
+
+===== VIX 15m (after spread; win = made money) =====
+idea                       trades    win   need     total    avg      t
+video rules (baseline)       2709  49.1%  50.0%   -231.6R -0.085 t -4.5 | 1st   -83.8R t -2.3 | 2nd  -147.7R t -4.0 | up 4/18 | stop 17 spreads
+target 0.5R                  1756  66.0%  66.7%   -126.0R -0.072 t -4.2 | 1st   -37.5R t -1.8 | 2nd   -88.5R t -4.1 | up 3/18 | stop 20 spreads
+target 0.75R                 2275  56.2%  57.1%   -177.1R -0.078 t -4.3 | 1st   -29.1R t -1.0 | 2nd  -148.0R t -5.0 | up 4/18 | stop 19 spreads
+target 1.5R                  3135  38.3%  40.0%   -368.3R -0.117 t -5.5 | 1st  -132.2R t -2.8 | 2nd  -236.1R t -4.9 | up 3/18 | stop 16 spreads
+1h trend agrees              1202  50.6%  50.0%    -71.2R -0.059 t -2.0 | 1st   -12.9R t -0.5 | 2nd   -58.3R t -2.3 | up 5/18 | stop 17 spreads
+first no-wick after BOS      2550  49.3%  50.0%   -210.0R -0.082 t -4.2 | 1st   -75.5R t -2.1 | 2nd  -134.5R t -3.8 | up 2/18 | stop 17 spreads
+wider stop (25% room)        2839  49.6%  50.0%   -188.6R -0.066 t -3.6 | 1st   -44.1R t -1.2 | 2nd  -144.5R t -3.8 | up 4/18 | stop 19 spreads
+
+===== VIX 5m (after spread; win = made money) =====
+idea                       trades    win   need     total    avg      t
+video rules (baseline)      14032  48.2%  50.0%  -2250.8R -0.160 t-19.0 | 1st  -949.6R t-11.2 | 2nd -1301.2R t-15.7 | up 1/18 | stop 9 spreads
+target 0.5R                 12084  62.4%  66.7%  -2244.8R -0.186 t-27.7 | 1st -1012.4R t-17.6 | 2nd -1232.4R t-21.7 | up 0/18 | stop 10 spreads
+target 0.75R                13119  54.4%  57.1%  -2261.7R -0.172 t-22.6 | 1st  -977.2R t-13.7 | 2nd -1284.6R t-18.3 | up 0/18 | stop 10 spreads
+target 1.5R                 15216  38.8%  40.0%  -2470.6R -0.162 t-16.6 | 1st -1060.5R t -9.9 | 2nd -1410.1R t-13.6 | up 1/18 | stop 9 spreads
+1h trend agrees              4322  49.4%  50.0%   -637.8R -0.148 t -9.6 | 1st  -285.6R t -6.1 | 2nd  -352.2R t -7.6 | up 2/18 | stop 9 spreads
+first no-wick after BOS     12911  48.4%  50.0%  -2071.8R -0.160 t-18.2 | 1st  -871.5R t-10.8 | 2nd -1200.3R t-15.1 | up 1/18 | stop 9 spreads
+wider stop (25% room)       14345  48.4%  50.0%  -1996.8R -0.139 t-16.8 | 1st  -864.6R t-10.2 | 2nd -1132.2R t-13.6 | up 1/18 | stop 11 spreads

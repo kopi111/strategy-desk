@@ -103,9 +103,10 @@
       this.prepareFullView();
       this.tickUtcClock();
       setInterval(() => this.tickUtcClock(), 1000);
-      setInterval(() => { if (!section.hidden) { this.loadTradePlan(); this.loadApaSignals(); } }, TRADE_PLAN_REFRESH_MS);
+      setInterval(() => { if (!section.hidden) { this.loadTradePlan(); this.loadApaSignals(); this.loadNoWick(); } }, TRADE_PLAN_REFRESH_MS);
       this.syncTradeButton();
       this.syncApaButtons();
+      this.prepareNoWick();
       this.overlayMarkers = [];
       this.apaMarkers = [];
       section.addEventListener('click', (event) => this.handleClick(event));
@@ -231,6 +232,7 @@
         // These run behind the chart, so the candles never wait for them.
         this.loadTradePlan();
         this.loadApaSignals();
+        this.loadNoWick();
       } catch (error) {
         APA.ui.toast(`Chart: ${error.message}`, 'error');
       } finally {
@@ -393,9 +395,9 @@
       return markers;
     },
 
-    /** Puts the older APA markers (if ticked) and the APA 15m/5m markers on the chart together. */
+    /** Puts the older APA markers (if ticked), the APA 15m/5m markers and the no-wick markers on the chart together. */
     applyMarkers() {
-      if (this.chart) this.chart.setMarkers([...(this.overlayMarkers || []), ...(this.apaMarkers || [])]);
+      if (this.chart) this.chart.setMarkers([...(this.overlayMarkers || []), ...(this.apaMarkers || []), ...(this.noWickMarkers || [])]);
     },
 
     /** Words the APA on/off and target buttons for what a click will do. */

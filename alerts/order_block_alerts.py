@@ -8,14 +8,10 @@ Orders already sent are kept in SENT_FILE (shared with trade-alerts.mjs) so the 
 """
 import asyncio
 import json
-import os
 import sys
 import time
-import urllib.parse
-import urllib.request
 from datetime import datetime
 from pathlib import Path
-from zoneinfo import ZoneInfo
 
 import pandas as pd
 import websockets
@@ -23,20 +19,14 @@ import websockets
 HERE = Path(__file__).parent
 sys.path.insert(0, str(HERE.parent / "research" / "step-order-blocks"))
 import backtest  # noqa: E402  (the tested strategy engine)
+from alert_common import DERIV_ADDRESS, JAMAICA, clock, load_sent, save_sent, send_telegram  # noqa: E402
 
-DERIV_ADDRESS = "wss://api.derivws.com/trading/v1/options/ws/public?app_id=1089"
 MARKETS = {"stpRNG": "Step 100", "stpRNG2": "Step 200", "stpRNG3": "Step 300", "stpRNG4": "Step 400",
            "stpRNG5": "Step 500"}
 SETTINGS = backtest.Settings(model="B", exit="2.5R", quality=True, swing_size=3)
 REWARD = 2.5
 PAGE_SIZE = 2000
 MAX_ORDER_AGE_SECONDS = 2 * 60 * 60
-KEEP_SENT_SECONDS = 7 * 24 * 60 * 60
-SENT_FILE = Path(os.environ.get("SENT_FILE", HERE / ".sent-trades.json"))
-CREDENTIALS_FILE = Path.home() / ".credentials" / "all-projects.env"
-TOKEN_KEY = "STRATEGY_DESK_TELEGRAM_BOT_TOKEN"
-CHAT_ID_KEY = "STRATEGY_DESK_TELEGRAM_CHAT_ID"
-JAMAICA = ZoneInfo("America/Jamaica")
 
 
 async def closed_candles(connection, symbol, seconds):
@@ -115,9 +105,6 @@ def order_status(market1, direction, entry, stop, target, placed):
     return {"status": result, "filled": int(market1.time[fill]), "expires": expires}
 
 
-def clock(epoch):
-    """This function shows a time in Jamaica time, like 'Dec 4, 2:35 PM'."""
-    return datetime.fromtimestamp(epoch, JAMAICA).strftime("%b %-d, %-I:%M %p")
 
 
 def alert_text(name, order, price_now):
@@ -137,34 +124,12 @@ def alert_text(name, order, price_now):
     ])
 
 
-def send_telegram(message):
-    """This function sends one message to kopi's bot; the token never appears in errors."""
-    token, chat_id = telegram_credentials()
-    data = urllib.parse.urlencode({"chat_id": chat_id, "text": message}).encode()
-    try:
-        urllib.request.urlopen(f"https://api.telegram.org/bot{token}/sendMessage", data, timeout=30).read()
-    except Exception as error:
-        raise RuntimeError(f"Telegram refused the message ({type(error).__name__})") from None
 
 
-def telegram_credentials():
-    """This function reads the bot token and chat id from the environment, or else the credentials file."""
-    values = dict(os.environ)
-    if TOKEN_KEY not in values and CREDENTIALS_FILE.exists():
-        lines = (line.split("=", 1) for line in CREDENTIALS_FILE.read_text().splitlines() if "=" in line)
-        values.update({key.strip(): value.strip().strip('"') for key, value in lines})
-    return values[TOKEN_KEY], values[CHAT_ID_KEY]
 
 
-def load_sent():
-    """This function reads the list of alerts already sent."""
-    return json.loads(SENT_FILE.read_text()) if SENT_FILE.exists() else {}
 
 
-def save_sent(sent):
-    """This function saves the sent list, dropping entries older than a week."""
-    cutoff = time.time() - KEEP_SENT_SECONDS
-    SENT_FILE.write_text(json.dumps({k: v for k, v in sent.items() if v > cutoff}, indent=2))
 
 
 def scan(symbol, sent, dry_run, replay_hours):

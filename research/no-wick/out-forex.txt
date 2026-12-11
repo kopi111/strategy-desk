@@ -1,0 +1,24 @@
+
+===== FOREX 15m (after spread; win = made money) =====
+idea                       trades    win   need     total    avg      t
+video rules (baseline)       5376  46.8%  50.0%   -498.8R -0.093 t -7.9 | 1st  -231.5R t -5.1 | 2nd  -267.4R t -6.1 | up 0/8 | stop 16 spreads
+target 0.5R                  4850  58.3%  66.7%   -444.8R -0.092 t-10.0 | 1st  -192.6R t -6.1 | 2nd  -252.2R t -8.1 | up 0/8 | stop 17 spreads
+target 0.75R                 5186  50.9%  57.1%   -518.1R -0.100 t -9.4 | 1st  -237.9R t -6.1 | 2nd  -280.2R t -7.3 | up 0/8 | stop 16 spreads
+target 1.5R                  5476  40.8%  40.0%   -568.4R -0.104 t -7.6 | 1st  -254.1R t -4.7 | 2nd  -314.3R t -6.0 | up 0/8 | stop 15 spreads
+1h trend agrees              2519  46.6%  50.0%   -216.9R -0.086 t -5.0 | 1st  -136.1R t -4.4 | 2nd   -80.9R t -2.7 | up 0/8 | stop 17 spreads
+first no-wick after BOS      4314  47.2%  50.0%   -398.3R -0.092 t -7.0 | 1st  -187.6R t -4.6 | 2nd  -210.7R t -5.3 | up 0/8 | stop 15 spreads
+wider stop (25% room)        5392  46.4%  50.0%   -471.9R -0.088 t -7.6 | 1st  -209.4R t -4.7 | 2nd  -262.5R t -6.1 | up 0/8 | stop 17 spreads
+London+NY only (forex)       2398  48.6%  50.0%   -201.9R -0.084 t -4.7 | 1st  -126.2R t -4.1 | 2nd   -75.7R t -2.5 | up 1/8 | stop 16 spreads
+no Omar entry (forex)        4818  47.3%  50.0%   -470.5R -0.098 t -7.7 | 1st  -211.7R t -4.8 | 2nd  -258.8R t -6.1 | up 0/8 | stop 14 spreads
+
+===== FOREX 5m (after spread; win = made money) =====
+idea                       trades    win   need     total    avg      t
+video rules (baseline)      14590  46.4%  50.0%  -1878.1R -0.129 t-17.1 | 1st  -998.8R t-12.7 | 2nd  -879.3R t-11.4 | up 0/8 | stop 11 spreads
+target 0.5R                 13893  60.0%  66.7%  -1710.5R -0.123 t-21.7 | 1st  -932.2R t-16.4 | 2nd  -778.3R t-14.2 | up 0/8 | stop 12 spreads
+target 0.75R                14444  51.8%  57.1%  -1878.4R -0.130 t-19.5 | 1st -1029.3R t-14.9 | 2nd  -849.0R t-12.6 | up 0/8 | stop 12 spreads
+target 1.5R                 14417  39.1%  40.0%  -2032.4R -0.141 t-15.7 | 1st -1115.6R t-12.0 | 2nd  -916.8R t-10.1 | up 0/8 | stop 11 spreads
+1h trend agrees              5130  47.1%  50.0%   -645.4R -0.126 t -9.8 | 1st  -344.1R t -7.3 | 2nd  -301.3R t -6.6 | up 0/8 | stop 12 spreads
+first no-wick after BOS     12520  46.7%  50.0%  -1626.1R -0.130 t-15.9 | 1st  -893.6R t-12.3 | 2nd  -732.5R t-10.2 | up 0/8 | stop 11 spreads
+wider stop (25% room)       14458  46.3%  50.0%  -1682.5R -0.116 t-15.6 | 1st  -873.7R t-11.3 | 2nd  -808.8R t-10.7 | up 0/8 | stop 13 spreads
+London+NY only (forex)       7455  47.7%  50.0%   -915.0R -0.123 t-11.3 | 1st  -549.2R t -9.4 | 2nd  -365.7R t -6.5 | up 0/8 | stop 12 spreads
+no Omar entry (forex)       13484  47.7%  50.0%  -1678.6R -0.124 t-15.7 | 1st  -894.9R t-11.7 | 2nd  -783.6R t-10.5 | up 0/8 | stop 9 spreads

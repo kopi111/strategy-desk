@@ -1,0 +1,46 @@
+== Random-walk check (no edge possible; win should be ~50%, avg ~0 before spread) ==
+random walk    trades   406  win  49.5%  avg +0.001R  t  +0.0  total     +0.4R
+
+== 5m, one year of Deriv candles, after spread ==
+R_10           trades   904  win  49.6%  avg -0.183R  t  -5.5  total   -165.4R
+R_25           trades   919  win  49.5%  avg -0.261R  t  -7.9  total   -240.2R
+R_50           trades   880  win  46.5%  avg -0.210R  t  -6.3  total   -184.4R
+R_75           trades   877  win  48.2%  avg -0.174R  t  -5.2  total   -152.2R
+R_100          trades   950  win  46.4%  avg -0.163R  t  -5.1  total   -155.2R
+1HZ10V         trades   681  win  47.1%  avg -0.233R  t  -6.1  total   -158.8R
+1HZ25V         trades   641  win  47.6%  avg -0.283R  t  -7.1  total   -181.6R
+1HZ50V         trades   654  win  46.6%  avg -0.208R  t  -5.3  total   -135.9R
+1HZ75V         trades   630  win  49.0%  avg -0.096R  t  -2.4  total    -60.5R
+1HZ100V        trades   688  win  43.6%  avg -0.161R  t  -4.3  total   -110.8R
+R_15           trades   727  win  48.4%  avg -0.150R  t  -4.0  total   -109.0R
+R_30           trades   717  win  47.7%  avg -0.250R  t  -6.7  total   -179.4R
+R_90           trades   681  win  46.8%  avg -0.172R  t  -4.5  total   -117.0R
+1HZ15V         trades   686  win  48.5%  avg -0.141R  t  -3.7  total    -96.8R
+1HZ30V         trades   658  win  47.6%  avg -0.241R  t  -6.2  total   -158.8R
+1HZ90V         trades   692  win  50.0%  avg -0.045R  t  -1.2  total    -31.5R
+1HZ150V        trades   953  win  50.3%  avg -0.024R  t  -0.7  total    -22.6R
+1HZ250V        trades  1045  win  52.3%  avg +0.039R  t  +1.3  total    +41.3R
+ALL (gross)    trades 13983  win  48.3%  avg -0.027R  t  -3.2  total   -376.3R
+ALL (net)      trades 13983  win  48.3%  avg -0.159R  t -18.8  total  -2218.6R  markets up 1/18
+
+== 15m, one year of Deriv candles, after spread ==
+R_10           trades   193  win  49.7%  avg -0.110R  t  -1.5  total    -21.2R
+R_25           trades   196  win  47.4%  avg -0.190R  t  -2.6  total    -37.2R
+R_50           trades   213  win  46.0%  avg -0.156R  t  -2.3  total    -33.1R
+R_75           trades   218  win  54.1%  avg +0.021R  t  +0.3  total     +4.5R
+R_100          trades   178  win  50.0%  avg -0.061R  t  -0.8  total    -10.8R
+1HZ10V         trades   137  win  52.6%  avg -0.038R  t  -0.4  total     -5.2R
+1HZ25V         trades   130  win  49.2%  avg -0.159R  t  -1.8  total    -20.7R
+1HZ50V         trades   138  win  46.4%  avg -0.153R  t  -1.8  total    -21.1R
+1HZ75V         trades   141  win  48.9%  avg -0.061R  t  -0.7  total     -8.6R
+1HZ100V        trades   143  win  44.8%  avg -0.125R  t  -1.5  total    -17.9R
+R_15           trades   153  win  48.4%  avg -0.108R  t  -1.3  total    -16.5R
+R_30           trades   134  win  47.8%  avg -0.160R  t  -1.8  total    -21.5R
+R_90           trades   147  win  46.3%  avg -0.144R  t  -1.7  total    -21.1R
+1HZ15V         trades   143  win  51.0%  avg -0.033R  t  -0.4  total     -4.7R
+1HZ30V         trades   149  win  47.0%  avg -0.172R  t  -2.1  total    -25.6R
+1HZ90V         trades   118  win  55.9%  avg +0.092R  t  +1.0  total    +10.8R
+1HZ150V        trades   185  win  50.8%  avg +0.001R  t  +0.0  total     +0.2R
+1HZ250V        trades   198  win  46.5%  avg -0.084R  t  -1.2  total    -16.7R
+ALL (gross)    trades  2914  win  49.0%  avg -0.017R  t  -0.9  total    -49.9R
+ALL (net)      trades  2914  win  49.0%  avg -0.091R  t  -4.9  total   -266.4R  markets up 3/18
