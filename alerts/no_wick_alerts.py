@@ -31,11 +31,10 @@ VIX = {"R_10": "Volatility 10", "R_25": "Volatility 25", "R_50": "Volatility 50"
        "R_100": "Volatility 100", "1HZ10V": "Volatility 10 (1s)", "1HZ15V": "Volatility 15 (1s)",
        "1HZ25V": "Volatility 25 (1s)", "1HZ30V": "Volatility 30 (1s)", "1HZ50V": "Volatility 50 (1s)",
        "1HZ75V": "Volatility 75 (1s)", "1HZ90V": "Volatility 90 (1s)", "1HZ100V": "Volatility 100 (1s)"}
-FOREX = {"frxXAUUSD": "Gold (XAUUSD)", "frxEURUSD": "EURUSD", "frxGBPUSD": "GBPUSD", "frxAUDUSD": "AUDUSD",
-         "frxNZDUSD": "NZDUSD", "frxUSDJPY": "USDJPY", "frxUSDCAD": "USDCAD", "frxUSDCHF": "USDCHF"}
+FOREX = {"frxXAUUSD": "Gold (XAUUSD)"}  # kopi 12-11: only Vix and gold, no currency pairs.
 MARKETS = {**VIX, **FOREX}
-PROOF = ("Backtest (video rules, 15m): no edge. Vix 49% win, -0.09R a trade after spread; gold and forex 47%, "
-         "lose. Small risk only.")
+PROOF = ("Backtest (video rules, 15m): no edge. Vix 49% win, -0.09R a trade after spread; gold 46% win, "
+         "loses. Small risk only.")
 
 
 async def closed_candles(symbol):

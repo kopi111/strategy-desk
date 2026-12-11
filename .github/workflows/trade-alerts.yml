@@ -1,6 +1,6 @@
 # Scans kopi's Deriv markets every 10 minutes and sends a Telegram alert only when a new APA trade opens,
 # plus the order-block strategy (30m + 5m, 2.5R) on Step 100-500 when it sets a limit order,
-# and the no-wick strategy (15m, 1:1) on 13 Vix, gold and 7 FX pairs when it sets a limit order.
+# and the no-wick strategy (15m, 1:1) on 13 Vix and gold when it sets a limit order.
 name: Deriv trade alerts
 
 on:

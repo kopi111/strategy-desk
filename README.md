@@ -79,7 +79,7 @@ The Chart page marks the no-wick setups (NW BUY / NW SELL) on live Deriv candles
 structure with a 3-step flip; a candle with no bottom wick in an uptrend (no top wick in a downtrend) sets a limit at
 its open; stop at the confirmed higher low / lower high plus 10% room; fill within 10 candles. Code: `js/core/no-wick.js`,
 the same rules as `research/no-wick/` (`tests/no-wick.test.mjs` checks they give the same setups).
-Telegram: `alerts/no_wick_alerts.py` runs in the GitHub trade-alerts job every 10 minutes on 13 Vix, gold and 7 FX pairs
+Telegram: `alerts/no_wick_alerts.py` runs in the GitHub trade-alerts job every 10 minutes on 13 Vix and gold
 and sends each new order once (`--dry-run`, `--replay 24`).
 Backtest (`research/no-wick/RESULTS.md`): no edge. Vix 49% win, forex and gold 47%, all lose after spread.
 
