@@ -27,6 +27,7 @@ import websockets  # noqa: E402
 SECONDS = 900                 # 15-minute candles, the video's forex timeframe.
 EST_SHIFT = 5 * 3600          # The forex no-trading zone was tested on the EST clock (UTC-5).
 MAX_ORDER_AGE_SECONDS = 60 * 60
+FRIEND_CHATS_KEY = "STRATEGY_DESK_NO_WICK_EXTRA_CHAT_IDS"  # Extra Telegram chats (kopi's friend) that also get these alerts.
 VIX = {"R_10": "Volatility 10", "R_25": "Volatility 25", "R_50": "Volatility 50", "R_75": "Volatility 75",
        "R_100": "Volatility 100", "1HZ10V": "Volatility 10 (1s)", "1HZ15V": "Volatility 15 (1s)",
        "1HZ25V": "Volatility 25 (1s)", "1HZ30V": "Volatility 30 (1s)", "1HZ50V": "Volatility 50 (1s)",
@@ -129,7 +130,7 @@ def scan(symbol, sent, dry_run, replay_hours):
         if key in sent or age > MAX_ORDER_AGE_SECONDS or status not in ("waiting", "filled"):
             continue
         message = alert_text(MARKETS[symbol], market, setup, status)
-        print(message + "\n") if dry_run else send_telegram(message)
+        print(message + "\n") if dry_run else send_telegram(message, FRIEND_CHATS_KEY)
         if not dry_run:
             sent[key] = closed_at
         alerts += 1

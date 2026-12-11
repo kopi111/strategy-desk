@@ -23,9 +23,19 @@ def clock(epoch):
     return datetime.fromtimestamp(epoch, JAMAICA).strftime("%b %-d, %-I:%M %p")
 
 
-def send_telegram(message):
-    """This function sends one message to kopi's bot; the token never appears in errors."""
+def send_telegram(message, extra_chats_key=None):
+    """This function sends one message to kopi's chat, and to any extra chats listed under extra_chats_key."""
     token, chat_id = telegram_credentials()
+    post_message(token, chat_id, message)
+    for extra in extra_chat_ids(extra_chats_key):
+        try:
+            post_message(token, extra, message)
+        except RuntimeError as error:
+            print(f"extra chat ...{extra[-4:]}: {error}")  # One friend's chat failing never stops kopi's alerts.
+
+
+def post_message(token, chat_id, message):
+    """This function posts one message to one chat; the token never appears in errors."""
     data = urllib.parse.urlencode({"chat_id": chat_id, "text": message}).encode()
     try:
         urllib.request.urlopen(f"https://api.telegram.org/bot{token}/sendMessage", data, timeout=30).read()
@@ -33,13 +43,26 @@ def send_telegram(message):
         raise RuntimeError(f"Telegram refused the message ({type(error).__name__})") from None
 
 
+def extra_chat_ids(key):
+    """This function reads a comma-separated list of extra chat ids from the environment or the credentials file."""
+    if not key:
+        return []
+    return [chat.strip() for chat in credential_values().get(key, "").split(",") if chat.strip()]
+
+
 def telegram_credentials():
     """This function reads the bot token and chat id from the environment, or else the credentials file."""
+    values = credential_values()
+    return values[TOKEN_KEY], values[CHAT_ID_KEY]
+
+
+def credential_values():
+    """This function gives the environment's values, topped up from the credentials file when the token is missing."""
     values = dict(os.environ)
     if TOKEN_KEY not in values and CREDENTIALS_FILE.exists():
         lines = (line.split("=", 1) for line in CREDENTIALS_FILE.read_text().splitlines() if "=" in line)
         values.update({key.strip(): value.strip().strip('"') for key, value in lines})
-    return values[TOKEN_KEY], values[CHAT_ID_KEY]
+    return values
 
 
 def load_sent():
