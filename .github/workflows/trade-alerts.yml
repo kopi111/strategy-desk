@@ -1,6 +1,6 @@
 # Scans kopi's Deriv markets every 10 minutes and sends a Telegram alert only when a new APA trade opens,
 # plus the order-block strategy (30m + 5m, 2.5R) on Step 100-500 when it sets a limit order,
-# and the no-wick strategy (15m, 1:1) on 13 Vix and gold when it sets a limit order.
+# (No-wick alerts run on the InterServer VPS instead: deriv-nowick-alerts.timer, every 15 minutes.)
 name: Deriv trade alerts
 
 on:
@@ -24,7 +24,6 @@ jobs:
       SENT_FILE: ${{ github.workspace }}/sent-trades.json
       STRATEGY_DESK_TELEGRAM_BOT_TOKEN: ${{ secrets.STRATEGY_DESK_TELEGRAM_BOT_TOKEN }}
       STRATEGY_DESK_TELEGRAM_CHAT_ID: ${{ secrets.STRATEGY_DESK_TELEGRAM_CHAT_ID }}
-      STRATEGY_DESK_NO_WICK_EXTRA_CHAT_IDS: ${{ secrets.STRATEGY_DESK_NO_WICK_EXTRA_CHAT_IDS }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -43,9 +42,6 @@ jobs:
       - run: pip install --quiet numpy pandas websockets
       # Order-block alerts on the Step indices; runs even if the APA scan failed.
       - run: python3 alerts/order_block_alerts.py
-        if: always()
-      # No-wick alerts (omarnowick video rules, research/no-wick); runs even if an earlier scan failed.
-      - run: python3 alerts/no_wick_alerts.py
         if: always()
       - uses: actions/cache/save@v4
         if: always() && hashFiles('sent-trades.json') != ''
